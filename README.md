@@ -1,20 +1,36 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Peter Damiano — Portfolio
 
-# Run and deploy your AI Studio app
+Personal portfolio site for **Peter Damiano** (Petediano).
 
-This contains everything you need to run your app locally.
+**Live:** [peterdamiano.vercel.app](https://peterdamiano.vercel.app)
 
-View your app in AI Studio: https://ai.studio/apps/be4317d4-3bb2-41b4-a521-bc33d7173011
+---
 
-## Run Locally
+## Overview
 
-**Prerequisites:**  Node.js
+Showcase of full-stack web projects, native Android apps, and community systems built from Mulanje, Malawi — including education tools, offline media apps, and early-warning systems.
 
+---
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Stack
+
+- TypeScript / React
+- Modern frontend tooling (Vite / Next-style setup)
+- Deployed on Vercel
+
+---
+
+## Local development
+
+```bash
+npm install
+npm run dev
+```
+
+---
+
+## Contact
+
+- Portfolio: [peterdamiano.vercel.app](https://peterdamiano.vercel.app)
+- WhatsApp: [+265 98 706 6051](https://wa.me/265987066051)
+- GitHub: [github.com/petedianotech](https://github.com/petedianotech)
