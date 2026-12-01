@@ -1,0 +1,42 @@
+# Peter Damiano (Petediano) — Developer, Electronics Innovator & Creator Portfolio
+
+> Official developer and creator hub of Peter Damiano (known online as Petediano @petediano) from Mulanje, Malawi.
+> Building high-performance full-stack web applications, native Android experiences, emergency flood warning hardware, and community challenge games.
+
+Website: https://peterdamiano.vercel.app
+Contact: petedianotech@gmail.com | WhatsApp: +265 98 706 6051
+GitHub: https://github.com/petedianotech
+Location: Mulanje, Malawi
+
+## Flagship & Top Achievement: Scrolfed
+- Name: Scrolfed
+- Tagline: Scroll. Discover. Connect. Earn.
+- Live App: https://scrolfed.petedianotech.workers.dev (Canonical: https://scrolfed.com)
+- Milestone: Published on Peter's birthday — 29 November 2026.
+- Architecture: Progressive Web App (PWA) + native Android APK (`scrolfed.apk`).
+- Creator Monetization: Built-in monetization in Malawi Kwacha (MWK) through PayChangu (Airtel Money, TNM Mpamba, Malawi Commercial Banks, Visa/Mastercard). Supports fan tips, Creator Passes, and Trust Verification.
+- Media Formats: Fullscreen 9:16 vertical Reels and widescreen 16:9 Creator Videos.
+- Privacy: Privacy-preserving contact sync with local client-side SHA-256 hashing.
+- Local Discovery: Pulse discovery for real-time trending discussions and community groups across Malawi.
+
+## Key Projects
+1. Scrolfed — Creator-First Social & Video Platform with PayChangu MWK Monetization.
+2. Automatic Flood Alert System — 4-way early warning system (SMS, app alerts, physical siren, red flashing LEDs) protecting riverine communities during storms.
+3. EducateMW (https://educatemw.vercel.app) — Free past examination papers and study guides platform for Malawian students.
+4. AI Tact (https://aitact.vercel.app) — Communication review assistant helping users craft clear, professional messages and emails.
+5. Oto Creator (https://otocreater.vercel.app) — Social media writer transforming ideas into multi-platform posts.
+6. OINONE (https://oinone.vercel.app) — Digital tools directory and legitimate online earning guides.
+7. SoundBox — Fast offline Android music player written in Kotlin and C++.
+
+## Technology Stack
+- Languages: TypeScript, JavaScript, Kotlin, C++, Python, HTML5, CSS3.
+- Frameworks: Next.js, React, Tailwind CSS, Flutter, Node.js.
+- Cloud & Data: Firebase (Firestore, Authentication, Hosting), Cloudflare Workers, REST APIs.
+- Hardware & IoT: Microcontrollers, water sensors, electronic siren alarms, LED circuits, clean battery equipment.
+
+## Official Social Channels
+- YouTube: https://youtube.com/@petediano
+- TikTok: https://tiktok.com/@petediano
+- Instagram: https://instagram.com/pete.diano
+- X / Twitter: https://x.com/petediano
+- GitHub: https://github.com/petedianotech

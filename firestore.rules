@@ -11,8 +11,15 @@ service cloud.firestore {
     }
 
     match /blogs/{blogId} {
+      // Anyone can read published blogs, admin can read drafts
       allow read: if resource.data.published == true || isAdmin();
-      allow write: if isAdmin();
+      allow create, delete: if isAdmin();
+      // Allow admin full updates; OR allow public visitors to increment views counter only
+      allow update: if isAdmin() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['views']) &&
+        request.resource.data.views is number &&
+        request.resource.data.views >= resource.data.views
+      );
     }
 
     match /inquiries/{inquiryId} {

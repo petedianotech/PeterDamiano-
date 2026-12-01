@@ -31,6 +31,10 @@ export const metadata: Metadata = {
   },
   description: 'Official portfolio and creator hub of Peter Damiano (petediano), software developer, electronics builder, and challenge video creator from Mulanje, Malawi. Building web apps, mobile apps, alert hardware, and organizing fun community gaming competitions.',
   keywords: [
+    'Scrolfed',
+    'Scrolfed Malawi',
+    'Scrolfed App',
+    'PayChangu Creator Platform',
     'Peter Damiano',
     'Peter Damiano Malawi',
     'petediano',
@@ -177,6 +181,8 @@ const jsonLd = {
         'https://t.me/petediano',
         'https://twitch.tv/petediano',
         'https://pinterest.com/petediano',
+        'https://scrolfed.petedianotech.workers.dev',
+        'https://scrolfed.com',
         'https://github.com/petedianotech',
         'https://linkedin.com/in/peterdamiano',
         'https://automatic-flood-alert-app.vercel.app/',
@@ -186,6 +192,8 @@ const jsonLd = {
         'https://oinone.vercel.app'
       ],
       'knowsAbout': [
+        'Scrolfed Creator Platform',
+        'PayChangu Monetization',
         'Software Development',
         'Mobile App Development',
         'Next.js',
@@ -199,6 +207,24 @@ const jsonLd = {
         'Firebase',
         'Content Creation & Challenge Games'
       ]
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': 'https://scrolfed.com/#software',
+      'name': 'Scrolfed',
+      'operatingSystem': 'Web, Android',
+      'applicationCategory': 'SocialNetworkingApplication',
+      'url': 'https://scrolfed.petedianotech.workers.dev',
+      'author': {
+        '@id': 'https://peterdamiano.vercel.app/#person'
+      },
+      'description': 'Creator-first social platform from Malawi for short-form Reels, widescreen Creator Videos, Communities, real-time Chat, and PayChangu creator monetization.',
+      'datePublished': '2026-11-29',
+      'offers': {
+        '@type': 'Offer',
+        'price': '0',
+        'priceCurrency': 'MWK'
+      }
     }
   ]
 };
@@ -207,6 +233,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} dark scroll-smooth`}>
       <head>
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Platform Summary" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

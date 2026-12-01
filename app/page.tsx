@@ -38,6 +38,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { db } from '@/lib/firebase';
 import { collection, addDoc, serverTimestamp, onSnapshot, query, orderBy, doc, updateDoc, increment } from 'firebase/firestore';
+import ErrorBoundary from '@/components/ErrorBoundary';
 
 function BlogSection() {
   const [blogs, setBlogs] = useState<any[]>([]);
@@ -62,6 +63,17 @@ function BlogSection() {
 
   const displayBlogs = blogs.length > 0 ? blogs : [
     {
+      id: 'default-scrolfed',
+      title: "Launching Scrolfed on My Birthday (29 November 2026) — Malawi's Creator-First Platform",
+      slug: "launching-scrolfed-creator-platform-malawi",
+      excerpt: "On my birthday, November 29, 2026, I officially published Scrolfed — a creator-first social platform with PayChangu MWK monetization, vertical Reels, and widescreen videos.",
+      content: "<p>On November 29, 2026, to celebrate my birthday, I officially released my biggest project to date: <strong>Scrolfed</strong> (<a href='https://scrolfed.petedianotech.workers.dev' target='_blank'>scrolfed.petedianotech.workers.dev</a>).</p><p>For years, creators across Malawi and Africa have created incredible videos, reels, and stories without access to direct local monetization in our currency, the Malawi Kwacha (MWK). With Scrolfed, verified Scrolfers can now earn directly through fan tips, Creator Passes, and digital offers settled automatically via <strong>PayChangu</strong> through Airtel Money, TNM Mpamba, and local commercial bank accounts.</p><p>Building this platform from Mulanje, Malawi involved architecting fast vertical 9:16 video streaming, widescreen 16:9 creator series, real-time messaging, and privacy-preserving contact matching where numbers and emails are hashed locally with SHA-256 before synchronization. It represents a major leap in what independent Malawian software engineers can design and ship to the world.</p>",
+      category: "Creator Platform",
+      tags: ["Scrolfed", "PayChangu", "Birthday Launch", "Malawi Tech", "Petediano"],
+      readTime: "5 min read",
+      views: 0
+    },
+    {
       id: 'default-1',
       title: "From Mulanje, Malawi to the World — My Journey as a Developer & Creator",
       slug: "from-mulanje-malawi-to-the-world",
@@ -69,7 +81,8 @@ function BlogSection() {
       content: "My name is Peter Damiano, known across social platforms as Petediano (@petediano). Growing up in Dzenje, Mulanje, Malawi, I was always fascinated by how things worked. With limited resources, I taught myself programming, electronics soldering, and hardware engineering.\n\nToday, I build full-stack web applications, mobile apps in Kotlin, Flutter, and C++, and practical IoT hardware like the Automatic Flood Alert System. Alongside coding, I run challenge video projects and community games where people connect and win prizes.",
       category: "Personal Journey",
       tags: ["Malawi", "Petediano", "Developer Story", "Mulanje"],
-      readTime: "4 min read"
+      readTime: "4 min read",
+      views: 0
     },
     {
       id: 'default-2',
@@ -79,7 +92,8 @@ function BlogSection() {
       content: "Flooding is a major challenge during rainy seasons in many riverine communities. To protect families and livestock, I designed and built the Automatic Flood Alert System.\n\nThe system uses water level sensors connected to microcontroller units and a companion mobile app. When water crosses safety thresholds, it triggers an immediate local siren, bright flashing red LEDs, and automated SMS alerts to community leaders and residents.",
       category: "Hardware & IoT",
       tags: ["IoT", "Sensors", "Arduino", "Community Safety"],
-      readTime: "5 min read"
+      readTime: "5 min read",
+      views: 0
     },
     {
       id: 'default-3',
@@ -89,19 +103,29 @@ function BlogSection() {
       content: "When building web applications that need to load instantly for students and professionals across Africa and globally, Next.js with React and Tailwind CSS provides unmatched speed and SEO performance.\n\nFor mobile devices, Kotlin and C++ enable high-performance offline audio playback and low-level sensor integration as seen in SoundBox. Choosing the right stack makes all the difference in delivering dependable digital tools.",
       category: "Software Engineering",
       tags: ["Next.js", "Kotlin", "React", "TypeScript"],
-      readTime: "3 min read"
+      readTime: "3 min read",
+      views: 0
     }
   ];
 
   const handleSelectBlog = async (blog: any) => {
-    setSelectedBlog(blog);
+    // Optimistic live view update
+    const nextViews = (blog.views || 0) + 1;
+    setSelectedBlog({ ...blog, views: nextViews });
+    setBlogs(prev => prev.map(b => b.id === blog.id ? { ...b, views: nextViews } : b));
+
     if (blog.id && !blog.id.startsWith('default-')) {
       try {
         await updateDoc(doc(db, 'blogs', blog.id), {
           views: increment(1)
         });
       } catch (err) {
-        console.warn('Failed to increment views:', err);
+        console.warn('Direct Firestore view increment fallback, trying server route:', err);
+        try {
+          await fetch(`/api/blogs/${blog.id}/view`, { method: 'POST' });
+        } catch (apiErr) {
+          console.warn('API route view increment error:', apiErr);
+        }
       }
     }
   };
@@ -282,6 +306,19 @@ function BlogSection() {
 
 const DEFAULT_PROJECTS = [
   {
+    id: 'proj-scrolfed',
+    title: "Scrolfed",
+    subtitle: "Creator-First Social & Video Platform with PayChangu MWK Monetization",
+    description: "My flagship platform launched on my birthday, 29 November 2026. A creator-first social platform built in Malawi for vertical 9:16 Reels, 16:9 widescreen Creator Series, active Communities, real-time private Chat, and creator monetization in Malawi Kwacha (MWK) through PayChangu (Airtel Money, TNM Mpamba, local bank transfer). Features privacy-preserving SHA-256 contact sync and installable PWA / Android APK.",
+    category: "web",
+    liveUrl: "https://scrolfed.petedianotech.workers.dev",
+    githubUrl: "https://github.com/petedianotech/scrolfed",
+    status: "Live",
+    tags: ["Top Achievement", "Birthday Launch 2026", "PayChangu MWK", "9:16 Reels & Videos", "Communities & Chat", "Privacy SHA-256"],
+    imageUrl: "/assets/scrolfed-preview.png",
+    order: 1
+  },
+  {
     id: 'proj-1',
     title: "Automatic Flood Alert System",
     subtitle: "4-Way Early Warning & Community Safety App",
@@ -290,7 +327,7 @@ const DEFAULT_PROJECTS = [
     liveUrl: "https://automatic-flood-alert-app.vercel.app/",
     status: "Live",
     tags: ["Mobile App", "SMS Alerts", "Loud Siren", "Red LEDs", "Water Sensor"],
-    order: 1
+    order: 2
   },
   {
     id: 'proj-2',
@@ -302,7 +339,7 @@ const DEFAULT_PROJECTS = [
     status: "Live",
     tags: ["Next.js", "Fast Search", "Free Education", "Mobile Friendly"],
     imageUrl: "https://i.ibb.co/b5JQ5fG5/image-2.jpg",
-    order: 2
+    order: 3
   },
   {
     id: 'proj-3',
@@ -313,7 +350,7 @@ const DEFAULT_PROJECTS = [
     liveUrl: "https://aitact.vercel.app",
     status: "Live",
     tags: ["Web App", "Message Review", "Fast & Helpful"],
-    order: 3
+    order: 4
   },
   {
     id: 'proj-4',
@@ -324,7 +361,7 @@ const DEFAULT_PROJECTS = [
     liveUrl: "https://otocreater.vercel.app",
     status: "Live",
     tags: ["Content Tool", "Social Media", "Time Saver"],
-    order: 4
+    order: 5
   },
   {
     id: 'proj-5',
@@ -335,7 +372,7 @@ const DEFAULT_PROJECTS = [
     liveUrl: "https://oinone.vercel.app",
     status: "Live",
     tags: ["Directory", "Tech Blog", "Online Income"],
-    order: 5
+    order: 6
   },
   {
     id: 'proj-6',
@@ -346,7 +383,7 @@ const DEFAULT_PROJECTS = [
     githubUrl: "https://github.com/PetedianoTech",
     status: "Live",
     tags: ["Android", "Kotlin", "C++", "Offline Audio"],
-    order: 6
+    order: 7
   }
 ];
 
@@ -367,6 +404,8 @@ function ProjectsSection() {
   }, []);
 
   const displayProjects = projects.length > 0 ? projects : DEFAULT_PROJECTS;
+  const scrolfedProject = displayProjects.find(p => p.title?.toLowerCase() === 'scrolfed' || p.id === 'proj-scrolfed') || DEFAULT_PROJECTS[0];
+  const otherProjects = displayProjects.filter(p => p !== scrolfedProject && p.title?.toLowerCase() !== 'scrolfed' && p.id !== 'proj-scrolfed');
 
   return (
     <motion.section 
@@ -388,8 +427,112 @@ function ProjectsSection() {
         </p>
       </div>
 
+      {/* Flagship Top Achievement Spotlight Banner for Scrolfed */}
+      {scrolfedProject && (
+        <div className="relative mb-12 rounded-3xl p-6 sm:p-8 md:p-10 bg-gradient-to-br from-[#0e0e15] via-[#09090e] to-[#120a1c] border border-amber-500/30 hover:border-amber-400/50 shadow-[0_0_50px_rgba(245,158,11,0.08)] transition-all duration-300">
+          <div className="absolute top-0 right-0 w-72 h-72 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
+          
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-mono font-semibold">
+              <Trophy className="w-4 h-4 text-amber-400" />
+              <span>Top Achievement • Published on My Birthday (29 November 2026)</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-medium">
+                ● Live in Production
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Image Preview */}
+            <div className="lg:col-span-5 relative">
+              <div className="relative aspect-video rounded-2xl overflow-hidden border border-white/15 shadow-2xl group">
+                <Image 
+                  src={scrolfedProject.imageUrl || "/assets/scrolfed-preview.png"} 
+                  alt="Scrolfed - Creator-First Social Platform" 
+                  fill 
+                  className="object-cover group-hover:scale-105 transition-transform duration-700" 
+                  unoptimized 
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80" />
+                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs font-mono text-white/90">
+                  <span className="px-2.5 py-1 rounded bg-black/70 backdrop-blur-sm border border-white/20">
+                    scrolfed.petedianotech.workers.dev
+                  </span>
+                  <span className="px-2 py-1 rounded bg-amber-500/80 text-black font-bold text-[10px]">
+                    29 NOV 2026
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Description & Details */}
+            <div className="lg:col-span-7 flex flex-col justify-between space-y-4">
+              <div>
+                <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-2">
+                  {scrolfedProject.title}
+                </h3>
+                <p className="text-amber-400 text-xs sm:text-sm font-mono font-medium mb-3">
+                  {scrolfedProject.subtitle}
+                </p>
+                <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed mb-4">
+                  {scrolfedProject.description}
+                </p>
+              </div>
+
+              {/* Tags */}
+              <div className="flex flex-wrap gap-2 pt-2">
+                {(scrolfedProject.tags || []).map((tag: string) => (
+                  <span key={tag} className="text-xs font-mono px-3 py-1 rounded-lg bg-white/5 text-gray-300 border border-white/10">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              {/* CTAs */}
+              <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-white/10">
+                <a
+                  href={scrolfedProject.liveUrl || "https://scrolfed.petedianotech.workers.dev"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-black font-bold px-6 py-3 rounded-xl text-xs sm:text-sm shadow-lg hover:shadow-amber-500/20 transition-all cursor-pointer"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  <span>Open Scrolfed Live App</span>
+                </a>
+
+                <a
+                  href="https://github.com/petedianotech/scrolfed/releases/latest/download/scrolfed.apk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 text-white font-medium px-5 py-3 rounded-xl text-xs sm:text-sm border border-white/15 transition-all cursor-pointer"
+                >
+                  <Smartphone className="w-4 h-4 text-primary" />
+                  <span>Download Android APK</span>
+                </a>
+
+                <a
+                  href="#blog"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono text-gray-400 hover:text-white px-3 py-3 transition-colors ml-auto"
+                >
+                  <BookOpen className="w-3.5 h-3.5 text-amber-400" />
+                  <span>Read Birthday Launch Story</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Section Divider for other projects */}
+      <div className="flex items-center gap-4 mb-8">
+        <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">More Handcrafted Projects & Tools</h3>
+        <div className="flex-1 h-px bg-white/10" />
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {displayProjects.map((project) => (
+        {otherProjects.map((project) => (
           <div key={project.id} className="glass rounded-3xl p-8 flex flex-col justify-between group hover:border-primary/40 transition-all duration-300 border border-white/10">
             <div>
               <div className="flex justify-between items-start mb-6">
@@ -530,17 +673,34 @@ export default function Home() {
           </div>
         </motion.div>
 
-        {/* Availability Badge */}
-        <motion.div 
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.05 }}
-          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 mb-5"
-        >
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
-          <span className="text-xs font-mono text-emerald-400 font-medium">Available for New Projects & Collaborations</span>
-        </motion.div>
+        {/* Availability & Top Achievement Badges */}
+        <div className="flex flex-wrap items-center gap-3 mb-5">
+          <motion.div 
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.05 }}
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25"
+          >
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
+            <span className="text-xs font-mono text-emerald-400 font-medium">Available for New Projects & Collaborations</span>
+          </motion.div>
+
+          <motion.a
+            href="https://scrolfed.petedianotech.workers.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.08 }}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/35 hover:border-amber-400/60 text-xs font-mono text-amber-300 transition-all group"
+          >
+            <Trophy className="w-3.5 h-3.5 text-amber-400 group-hover:rotate-12 transition-transform" />
+            <span>Top Achievement: <strong>Scrolfed</strong> (Birthday Release • 29 Nov 2026)</span>
+            <ExternalLink className="w-3 h-3 text-amber-400 opacity-70 group-hover:opacity-100 transition-opacity" />
+          </motion.a>
+        </div>
 
         {/* Main Name */}
         <motion.div
