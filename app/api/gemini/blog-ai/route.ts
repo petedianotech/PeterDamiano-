@@ -1,71 +1,88 @@
 import { GoogleGenAI } from '@google/genai';
 import { NextRequest, NextResponse } from 'next/server';
 
-export async function GET(req: NextRequest) {
+export async function GET() {
   if (!process.env.GEMINI_API_KEY) {
-    return NextResponse.json({ 
-      success: false, 
-      error: 'GEMINI_API_KEY environment variable is not set. Please ensure GEMINI_API_KEY is configured in your environment secrets.' 
-    }, { status: 400 });
+    return NextResponse.json(
+      {
+        success: false,
+        error:
+          'GEMINI_API_KEY environment variable is not set. Please configure GEMINI_API_KEY in your environment secrets.',
+      },
+      { status: 400 }
+    );
   }
 
   try {
     const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
     const response = await ai.models.generateContent({
       model: 'gemini-3.5-flash-lite',
-      contents: [{ role: 'user', parts: [{ text: 'Test connection: Say "Gemini AI is ready" in 3 words.' }] }]
+      contents: [{ role: 'user', parts: [{ text: 'Reply with: Gemini AI is ready.' }] }],
     });
-    return NextResponse.json({ 
-      success: true, 
-      message: 'Gemini AI tested successfully and is responding co-routed with gemini-3.5-flash-lite!', 
+    return NextResponse.json({
+      success: true,
+      message: 'Gemini AI connected via gemini-3.5-flash-lite.',
       response: response.text,
-      modelUsed: 'gemini-3.5-flash-lite' 
+      modelUsed: 'gemini-3.5-flash-lite',
     });
   } catch (err: any) {
     try {
       const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
       const fallbackResponse = await ai.models.generateContent({
         model: 'gemini-3.1-flash-lite',
-        contents: [{ role: 'user', parts: [{ text: 'Test connection: Say "Gemini AI is ready" in 3 words.' }] }]
+        contents: [{ role: 'user', parts: [{ text: 'Reply with: Gemini AI is ready.' }] }],
       });
-      return NextResponse.json({ 
-        success: true, 
-        message: 'Gemini AI tested successfully with fallback model gemini-3.1-flash-lite!', 
+      return NextResponse.json({
+        success: true,
+        message: 'Gemini AI connected via fallback model gemini-3.1-flash-lite.',
         response: fallbackResponse.text,
-        modelUsed: 'gemini-3.1-flash-lite' 
+        modelUsed: 'gemini-3.1-flash-lite',
       });
     } catch (fallbackErr: any) {
-      return NextResponse.json({ 
-        success: false, 
-        error: err.message || fallbackErr.message || 'Gemini API test failed' 
-      }, { status: 500 });
+      return NextResponse.json(
+        {
+          success: false,
+          error: err.message || fallbackErr.message || 'Gemini API check failed.',
+        },
+        { status: 500 }
+      );
     }
   }
 }
 
 export async function POST(req: NextRequest) {
   if (!process.env.GEMINI_API_KEY) {
-    return NextResponse.json({ error: 'GEMINI_API_KEY environment variable is not set. Please configure GEMINI_API_KEY in your environment.' }, { status: 500 });
+    return NextResponse.json(
+      { error: 'GEMINI_API_KEY environment variable is not set.' },
+      { status: 500 }
+    );
   }
 
   try {
     const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
     const { title, content, action } = await req.json();
 
-    const systemContext = `You are an expert AI assistant helping Peter Damiano (known online as Petediano @petediano), a software developer, electronics builder, and content creator from Mulanje, Malawi. 
-Peter builds full-stack apps (Next.js, React), mobile apps (Flutter, Kotlin, C++, Python), and IoT hardware (Automatic Flood Alert System, EducateMW, AI Tact, Oto Creator, SoundBox). He also creates community challenge games and videos.
+    const mode = action || 'polish';
 
-When writing or editing blog posts for Peter:
-1. Write in a natural, authentic human writing style. Avoid generic AI fluff, robotic cliches, or corporate jargon (e.g. do not use "In today's fast-paced digital landscape", "delve into", "testament to"). Write warmly, clearly, and practically as a passionate creator.
-2. If action is 'polish': generate a catchy SEO title, a concise 1-2 sentence excerpt summary, fix any grammar errors, and rewrite/enhance the content in Peter's voice.
-3. Return the result strictly as a valid JSON object with keys: "title", "excerpt", "content".
-`;
+    const systemContext = `You are helping Peter Damiano (known online as Petediano / @petediano), a software engineer, hardware builder, and creator based in Dzenje, Mulanje, Malawi.
+Peter built Scrolfed (scrolfed.petedianotech.workers.dev — launched on his birthday, 29 November 2026, with PayChangu MWK creator payouts, 9:16 Reels, 16:9 widescreen series, communities, real-time chat, and SHA-256 contact sync), the 4-Way Automatic Flood Alert System, EducateMW, AI Tact, Oto Creator, OINONE, and SoundBox (Kotlin & C++ Android music player). He also runs challenge video competitions.
 
-    const prompt = `Action: ${action || 'polish'}
+Writing rules (CRITICAL):
+1. Write naturally in a grounded, authentic human voice — practical, clear, and direct from first-hand engineering experience in Malawi.
+2. Strictly avoid AI clichés ("In today's fast-paced digital landscape", "delve into", "testament to", "game-changer", "unlock the power of", "seamless tapestry").
+3. Preserve HTML tags in "content" (such as <p>, <h2>, <h3>, <ul>, <li>, <strong>, <em>, <a>) so it drops cleanly back into his WYSIWYG editor.
+4. Depending on Action:
+   - "polish": return improved SEO "title" (under 65 chars), concise 1-2 sentence "excerpt", and polished "content" HTML with grammar fixes.
+   - "seo_title": focus primarily on crafting a clear, searchable "title" while keeping "excerpt" and "content" intact or lightly refined.
+   - "summary": keep "title" and "content" untouched and write an engaging 1-2 sentence "excerpt" summarizing the post.
+   - "fix_errors": fix spelling, grammar, and clarity issues inside "title", "excerpt", and "content" without altering Peter's voice or meaning.
+5. Always return valid JSON strictly with keys: "title", "excerpt", "content".`;
+
+    const prompt = `Action: ${mode}
 Current Title: ${title || ''}
 Current Content: ${content || ''}
 
-Please process this blog post and return JSON with keys: title, excerpt, content.`;
+Return valid JSON only with keys: title, excerpt, content.`;
 
     let responseText = '';
     let usedModel = 'gemini-3.5-flash-lite';
@@ -73,30 +90,22 @@ Please process this blog post and return JSON with keys: title, excerpt, content
     try {
       const response = await ai.models.generateContent({
         model: 'gemini-3.5-flash-lite',
-        contents: [
-          { role: 'user', parts: [{ text: systemContext + '\n\n' + prompt }] }
-        ],
-        config: {
-          responseMimeType: 'application/json'
-        }
+        contents: [{ role: 'user', parts: [{ text: `${systemContext}\n\n${prompt}` }] }],
+        config: { responseMimeType: 'application/json' },
       });
       responseText = response.text || '';
     } catch (primaryErr) {
-      console.warn('gemini-3.5-flash-lite failed, falling back to gemini-3.1-flash-lite:', primaryErr);
+      console.warn('gemini-3.5-flash-lite failed, using gemini-3.1-flash-lite:', primaryErr);
       usedModel = 'gemini-3.1-flash-lite';
       const fallbackResponse = await ai.models.generateContent({
         model: 'gemini-3.1-flash-lite',
-        contents: [
-          { role: 'user', parts: [{ text: systemContext + '\n\n' + prompt }] }
-        ],
-        config: {
-          responseMimeType: 'application/json'
-        }
+        contents: [{ role: 'user', parts: [{ text: `${systemContext}\n\n${prompt}` }] }],
+        config: { responseMimeType: 'application/json' },
       });
       responseText = fallbackResponse.text || '';
     }
 
-    let parsed = JSON.parse(responseText);
+    const parsed = JSON.parse(responseText);
     return NextResponse.json({ ...parsed, modelUsed: usedModel });
   } catch (err: any) {
     console.error('Blog AI Assistant Error:', err);

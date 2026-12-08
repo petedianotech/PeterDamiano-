@@ -1,43 +1,98 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #050505;
-  --color-primary: #3B82F6;
+  --color-background: #090A0C;
+  --color-surface: #111318;
+  --color-surface-elevated: #171A21;
+  --color-primary: #F2B705;
+  --color-accent: #38BDF8;
   --color-success: #10B981;
-  --font-sans: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-display: var(--font-display), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-/* Base resets & cross-browser compatibility */
+/* Base resets & optical dark-mode compensation */
 html, body {
-  background-color: #050505;
-  color: #ffffff;
+  background-color: #090A0C;
+  color: #F4F4F6;
   overflow-x: hidden;
   max-width: 100vw;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   word-break: break-word;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
-/* Glass panel fallback for older Android 6.0+ GPUs that lack hardware backdrop-filter */
-@layer utilities {
-  .glass {
-    background-color: rgba(18, 18, 20, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+/* Architectural Grid Surface & Hairline Craft */
+.studio-grid-bg {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+.studio-surface {
+  background-color: #111318;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.studio-surface-hover:hover {
+  border-color: rgba(242, 183, 5, 0.35);
+  background-color: #14171D;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Subtle horizontal marquee animation for editorial ribbon */
+@keyframes editorial-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
   }
 }
 
-@supports (backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px)) {
-  .glass {
-    background-color: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: editorial-marquee 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
   }
 }
 
-/* Smooth Image scaling safeguards */
+/* Safe image scaling */
 img, svg, video {
   max-width: 100%;
-  height: auto;
 }
 
+/* Custom thin dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #090A0C;
+}
+::-webkit-scrollbar-thumb {
+  background: #23262F;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #363B48;
+}

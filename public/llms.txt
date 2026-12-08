@@ -1,42 +1,53 @@
-# Peter Damiano (Petediano) — Developer, Electronics Innovator & Creator Portfolio
+# Peter Damiano (Petediano) — Software Engineer, Hardware Builder & Creator
 
-> Official developer and creator hub of Peter Damiano (known online as Petediano @petediano) from Mulanje, Malawi.
-> Building high-performance full-stack web applications, native Android experiences, emergency flood warning hardware, and community challenge games.
+> Official developer and innovator portfolio of Peter Damiano (known online as Petediano / @petediano), based in Dzenje, Mulanje, Malawi.
+> Designing and shipping full-stack web platforms, native Android apps in Kotlin & C++, life-saving flood telemetry hardware, and creator-first digital ecosystems.
 
-Website: https://peterdamiano.vercel.app
-Contact: petedianotech@gmail.com | WhatsApp: +265 98 706 6051
-GitHub: https://github.com/petedianotech
-Location: Mulanje, Malawi
+- Website: https://peterdamiano.vercel.app
+- Creator & Author: Peter Leo Damiano (Petediano)
+- Location: Dzenje, Mulanje, Malawi
+- Direct WhatsApp: https://wa.me/265987066051 (+265 98 706 6051)
+- Email: peterleodamiano@gmail.com
+- GitHub: https://github.com/petedianotech
 
-## Flagship & Top Achievement: Scrolfed
+## Top Achievement & Flagship Release: Scrolfed
 - Name: Scrolfed
+- Release Date: 29 November 2026 (Birthday Launch)
 - Tagline: Scroll. Discover. Connect. Earn.
-- Live App: https://scrolfed.petedianotech.workers.dev (Canonical: https://scrolfed.com)
-- Milestone: Published on Peter's birthday — 29 November 2026.
-- Architecture: Progressive Web App (PWA) + native Android APK (`scrolfed.apk`).
-- Creator Monetization: Built-in monetization in Malawi Kwacha (MWK) through PayChangu (Airtel Money, TNM Mpamba, Malawi Commercial Banks, Visa/Mastercard). Supports fan tips, Creator Passes, and Trust Verification.
-- Media Formats: Fullscreen 9:16 vertical Reels and widescreen 16:9 Creator Videos.
-- Privacy: Privacy-preserving contact sync with local client-side SHA-256 hashing.
-- Local Discovery: Pulse discovery for real-time trending discussions and community groups across Malawi.
+- Live Web App (PWA): https://scrolfed.petedianotech.workers.dev
+- Canonical Domain: https://scrolfed.com
+- Official Android APK: https://github.com/petedianotech/scrolfed/releases/latest/download/scrolfed.apk
+- Overview: A creator-first social and video platform engineered in Malawi. Supports fullscreen 9:16 vertical Reels, 16:9 widescreen Creator Series, community groups, real-time private messaging, and local Pulse discovery.
+- Local Monetization: Built-in earnings in Malawi Kwacha (MWK) settled via PayChangu (supporting Airtel Money, TNM Mpamba, Malawian commercial banks, and Visa/Mastercard) for fan tips, Creator Passes, and verified profiles.
+- Security & Privacy: Contact discovery uses client-side local SHA-256 hashing so raw phone numbers and emails never leave the device unhashed.
 
-## Key Projects
-1. Scrolfed — Creator-First Social & Video Platform with PayChangu MWK Monetization.
-2. Automatic Flood Alert System — 4-way early warning system (SMS, app alerts, physical siren, red flashing LEDs) protecting riverine communities during storms.
-3. EducateMW (https://educatemw.vercel.app) — Free past examination papers and study guides platform for Malawian students.
-4. AI Tact (https://aitact.vercel.app) — Communication review assistant helping users craft clear, professional messages and emails.
-5. Oto Creator (https://otocreater.vercel.app) — Social media writer transforming ideas into multi-platform posts.
-6. OINONE (https://oinone.vercel.app) — Digital tools directory and legitimate online earning guides.
-7. SoundBox — Fast offline Android music player written in Kotlin and C++.
+## Selected Production Systems & Projects
+1. **Scrolfed** — Creator-first social & video platform with PayChangu MWK monetization (https://scrolfed.petedianotech.workers.dev)
+2. **Automatic Flood Alert System** — 4-way early warning hardware + companion app combining river water-level sensors, physical sirens, flashing red LEDs, mobile push alerts, and automated SMS broadcasts (https://automatic-flood-alert-app.vercel.app/)
+3. **EducateMW** — Free national past examination papers and study guides portal serving primary and secondary students across Malawi (https://educatemw.vercel.app)
+4. **AI Tact** — Smart email and customer message checker improving clarity, tone, and professionalism before sending (https://aitact.vercel.app)
+5. **Oto Creator** — Single-prompt social content writer tailored for X/Twitter, LinkedIn, TikTok, and Instagram (https://otocreater.vercel.app)
+6. **OINONE** — Resource directory and practical guide for legitimate online tools and digital skills (https://oinone.vercel.app)
+7. **SoundBox** — Fast, offline-first Android music player built with Kotlin and native C++ audio pipelines (https://github.com/PetedianoTech)
 
-## Technology Stack
-- Languages: TypeScript, JavaScript, Kotlin, C++, Python, HTML5, CSS3.
-- Frameworks: Next.js, React, Tailwind CSS, Flutter, Node.js.
-- Cloud & Data: Firebase (Firestore, Authentication, Hosting), Cloudflare Workers, REST APIs.
-- Hardware & IoT: Microcontrollers, water sensors, electronic siren alarms, LED circuits, clean battery equipment.
+## Core Engineering Capabilities
+- **Web Platforms & Frontend**: Next.js (App Router), React 19, TypeScript, Tailwind CSS, Angular, HTML5, CSS3, Responsive PWA Engineering.
+- **Backend & Real-Time Data**: Firebase (Firestore, Authentication), Node.js, PostgreSQL, Cloudflare Workers, REST APIs, PayChangu Payments Integration.
+- **Native Mobile & Systems**: Kotlin (Android SDK), Flutter, C++ (NDK/Audio), Python, Offline-First Persistence.
+- **Electronics & Community Hardware**: Microcontroller Firmware, Water-Level Telemetry Sensors, Siren & Relay Circuits, High-Visibility LED Warning Arrays, Automated SMS Triggers, Battery Power Systems.
 
-## Official Social Channels
+## Hiring & Project Collaboration
+- Websites & Starter Web Apps: $100 – $400 USD
+- Custom Full-Stack Portals, Mobile Apps (Flutter/Kotlin), or IoT Hardware Integrations: $500 – $1,000 USD
+- Contact directly via WhatsApp (+265 98 706 6051) or the inquiry form at https://peterdamiano.vercel.app/#contact
+
+## Verified Social Channels
 - YouTube: https://youtube.com/@petediano
-- TikTok: https://tiktok.com/@petediano
+- TikTok: https://www.tiktok.com/@petediano
 - Instagram: https://instagram.com/pete.diano
-- X / Twitter: https://x.com/petediano
+- X (Twitter): https://x.com/petediano
+- Facebook: https://facebook.com/petediano
+- Telegram: https://t.me/petediano
+- Twitch: https://twitch.tv/petediano
+- LinkedIn: https://linkedin.com/in/petediano
 - GitHub: https://github.com/petedianotech

@@ -1,11 +1,19 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Bricolage_Grotesque, DM_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 
-const inter = Inter({
+const bricolage = Bricolage_Grotesque({
+  subsets: ['latin'],
+  variable: '--font-display',
+  display: 'swap',
+  weight: ['400', '500', '600', '700', '800'],
+});
+
+const dmSans = DM_Sans({
   subsets: ['latin'],
   variable: '--font-sans',
   display: 'swap',
+  weight: ['400', '500', '600', '700'],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -15,7 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#050505',
+  themeColor: '#090A0C',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -26,38 +34,30 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL('https://peterdamiano.vercel.app'),
   title: {
-    default: 'Peter Damiano (Petediano) | Software Developer, Electronics Innovator & Creator',
+    default: 'Peter Damiano (Petediano) — Software & Hardware Builder',
     template: '%s | Peter Damiano (Petediano)'
   },
-  description: 'Official portfolio and creator hub of Peter Damiano (petediano), software developer, electronics builder, and challenge video creator from Mulanje, Malawi. Building web apps, mobile apps, alert hardware, and organizing fun community gaming competitions.',
+  description: 'Portfolio of Peter Damiano (Petediano) from Mulanje, Malawi. Creator of Scrolfed, EducateMW, SoundBox, and Automatic Flood Alert hardware systems.',
   keywords: [
-    'Scrolfed',
-    'Scrolfed Malawi',
-    'Scrolfed App',
-    'PayChangu Creator Platform',
     'Peter Damiano',
-    'Peter Damiano Malawi',
-    'petediano',
     'Petediano',
+    'petediano',
     'pete.diano',
     'Peter Leo Damiano',
-    'Peter Damiano Developer',
-    'Peter Damiano Creator',
-    'Petediano YouTube',
-    'Petediano TikTok',
-    'Petediano Instagram',
+    'Scrolfed',
+    'Scrolfed App Malawi',
+    'PayChangu Creator Platform',
     'Software Developer Malawi',
-    'Full-Stack Web Developer',
-    'Mobile App Developer',
-    'Next.js Developer',
-    'React Developer',
-    'Flutter Developer',
-    'Python Developer',
-    'Kotlin Android Developer',
-    'IoT and Electronics Builder',
+    'Mulanje Malawi Developer',
     'Automatic Flood Alert System',
     'EducateMW Malawi',
-    'Mulanje Malawi Developer'
+    'SoundBox Kotlin C++',
+    'AI Tact',
+    'Oto Creator',
+    'Next.js Developer Africa',
+    'Kotlin Android Developer',
+    'Flutter Developer Malawi',
+    'IoT Electronics Builder Malawi'
   ],
   authors: [{ name: 'Peter Damiano (Petediano)', url: 'https://peterdamiano.vercel.app' }],
   creator: 'Peter Damiano',
@@ -79,24 +79,30 @@ export const metadata: Metadata = {
     gender: 'male',
     locale: 'en_US',
     url: 'https://peterdamiano.vercel.app',
-    title: 'Peter Damiano (Petediano) | Software Developer, Electronics Innovator & Creator',
-    description: 'Official portfolio and creator hub of Peter Damiano (petediano) from Mulanje, Malawi. Custom web apps, mobile apps, real hardware innovations, and interactive challenge competitions.',
-    siteName: 'Peter Damiano (Petediano) Portfolio',
+    title: 'Peter Damiano (Petediano) — Software & Hardware Builder',
+    description: 'Portfolio of Peter Damiano (Petediano) from Mulanje, Malawi. Creator of Scrolfed (PayChangu creator platform), EducateMW, and IoT flood alert hardware.',
+    siteName: 'Peter Damiano (Petediano)',
     images: [
       {
-        url: 'https://i.ibb.co/BHt5LWsW/20260516-210805.jpg',
+        url: 'https://i.ibb.co/dJjTT8Wj/Peterdamiano-image.jpg',
         width: 1200,
-        height: 1200,
-        alt: 'Peter Damiano (Petediano) - Software Developer, Electronics Builder and Creator',
+        height: 675,
+        alt: 'Peter Damiano (Petediano) — Software Developer and Electronics Innovator in Mulanje, Malawi',
+      },
+      {
+        url: '/assets/scrolfed-preview.png',
+        width: 1200,
+        height: 630,
+        alt: 'Scrolfed — Creator-First Social Platform launched 29 November 2026',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Peter Damiano (Petediano) | Software Developer, Electronics Innovator & Creator',
-    description: 'Official portfolio of Peter Damiano (petediano) from Mulanje, Malawi. Custom web apps, hardware innovations, and interactive community games.',
+    title: 'Peter Damiano (Petediano) — Software & Hardware Builder',
+    description: 'Creator of Scrolfed, EducateMW, SoundBox & Automatic Flood Alert System from Mulanje, Malawi.',
     creator: '@petediano',
-    images: ['https://i.ibb.co/BHt5LWsW/20260516-210805.jpg'],
+    images: ['https://i.ibb.co/dJjTT8Wj/Peterdamiano-image.jpg'],
   },
   robots: {
     index: true,
@@ -118,9 +124,9 @@ const jsonLd = {
       '@type': 'WebSite',
       '@id': 'https://peterdamiano.vercel.app/#website',
       'url': 'https://peterdamiano.vercel.app',
-      'name': 'Peter Damiano | Creator Hub',
+      'name': 'Peter Damiano (Petediano) — Portfolio',
       'alternateName': ['Petediano', 'petediano', 'Peter Damiano Portfolio', 'pete.diano'],
-      'description': 'Official website and portfolio of Peter Damiano (Petediano), software developer, electronics creator, and challenge games organizer from Mulanje, Malawi.',
+      'description': 'Official portfolio of Peter Damiano (Petediano), software engineer, electronics hardware builder, and creator from Mulanje, Malawi.',
       'publisher': {
         '@id': 'https://peterdamiano.vercel.app/#person'
       },
@@ -130,7 +136,8 @@ const jsonLd = {
       '@type': 'ProfilePage',
       '@id': 'https://peterdamiano.vercel.app/#profilepage',
       'url': 'https://peterdamiano.vercel.app',
-      'name': 'Peter Damiano (Petediano) - Software Developer, Electronics Builder & Creator',
+      'name': 'Peter Damiano (Petediano) — Software Developer & Electronics Innovator',
+      'dateModified': '2026-12-07',
       'isPartOf': {
         '@id': 'https://peterdamiano.vercel.app/#website'
       },
@@ -151,40 +158,53 @@ const jsonLd = {
         'pete.diano',
         'peterdamiano',
         'Peter Leo Damiano',
-        'Damiano Peter'
+        'PetedianoTech'
       ],
       'url': 'https://peterdamiano.vercel.app',
-      'image': 'https://i.ibb.co/BHt5LWsW/20260516-210805.jpg',
-      'jobTitle': 'Software Developer, Electronics Innovator & Content Creator',
-      'description': 'Peter Damiano (known as Petediano) is a software developer, electronics builder, and content creator from Mulanje, Malawi. Creator of EducateMW, Automatic Flood Alert System, and community challenge games.',
+      'image': 'https://i.ibb.co/dJjTT8Wj/Peterdamiano-image.jpg',
+      'jobTitle': 'Full-Stack Software Engineer & Electronics Innovator',
+      'hasOccupation': [
+        {
+          '@type': 'Occupation',
+          'name': 'Full-Stack Web & Mobile Developer',
+          'skills': 'Next.js, React, TypeScript, Kotlin, Flutter, C++, Python, Firebase'
+        },
+        {
+          '@type': 'Occupation',
+          'name': 'IoT & Community Hardware Builder',
+          'skills': 'Water level sensors, Emergency sirens, SMS telemetry, Circuit design'
+        }
+      ],
+      'description': 'Peter Damiano (Petediano) is a software engineer, electronics innovator, and creator from Mulanje, Malawi. He built Scrolfed, EducateMW, SoundBox, AI Tact, Oto Creator, and the 4-Way Automatic Flood Alert System.',
       'nationality': {
         '@type': 'Country',
         'name': 'Malawi'
       },
       'homeLocation': {
         '@type': 'Place',
-        'name': 'Mulanje, Malawi'
+        'name': 'Dzenje, Mulanje, Malawi'
       },
       'address': {
         '@type': 'PostalAddress',
         'addressLocality': 'Mulanje',
-        'addressCountry': 'Malawi'
+        'addressRegion': 'Southern Region',
+        'addressCountry': 'MW'
       },
       'email': 'mailto:peterleodamiano@gmail.com',
       'telephone': '+265987066051',
       'sameAs': [
+        'https://scrolfed.petedianotech.workers.dev',
+        'https://scrolfed.com',
+        'https://github.com/petedianotech',
         'https://youtube.com/@petediano',
-        'https://tiktok.com/@petediano',
+        'https://www.tiktok.com/@petediano',
         'https://instagram.com/pete.diano',
         'https://x.com/petediano',
         'https://facebook.com/petediano',
         'https://t.me/petediano',
         'https://twitch.tv/petediano',
         'https://pinterest.com/petediano',
-        'https://scrolfed.petedianotech.workers.dev',
-        'https://scrolfed.com',
-        'https://github.com/petedianotech',
-        'https://linkedin.com/in/peterdamiano',
+        'https://linkedin.com/in/petediano',
         'https://automatic-flood-alert-app.vercel.app/',
         'https://educatemw.vercel.app',
         'https://aitact.vercel.app',
@@ -192,20 +212,17 @@ const jsonLd = {
         'https://oinone.vercel.app'
       ],
       'knowsAbout': [
-        'Scrolfed Creator Platform',
-        'PayChangu Monetization',
-        'Software Development',
-        'Mobile App Development',
+        'Scrolfed',
+        'PayChangu Creator Monetization',
         'Next.js',
         'React',
-        'Flutter',
+        'TypeScript',
         'Kotlin',
         'C++',
+        'Flutter',
         'Python',
-        'Electronics & Hardware Sensors',
-        'Automatic Flood Alert Systems',
-        'Firebase',
-        'Content Creation & Challenge Games'
+        'Firebase & Firestore',
+        'IoT Water Sensors & Flood Early Warning Systems'
       ]
     },
     {
@@ -215,23 +232,95 @@ const jsonLd = {
       'operatingSystem': 'Web, Android',
       'applicationCategory': 'SocialNetworkingApplication',
       'url': 'https://scrolfed.petedianotech.workers.dev',
+      'downloadUrl': 'https://github.com/petedianotech/scrolfed/releases/latest/download/scrolfed.apk',
+      'screenshot': 'https://peterdamiano.vercel.app/assets/scrolfed-preview.png',
       'author': {
         '@id': 'https://peterdamiano.vercel.app/#person'
       },
-      'description': 'Creator-first social platform from Malawi for short-form Reels, widescreen Creator Videos, Communities, real-time Chat, and PayChangu creator monetization.',
+      'description': 'Creator-first social platform from Malawi supporting 9:16 Reels, 16:9 widescreen series, local communities, real-time chat, SHA-256 contact sync, and PayChangu MWK creator payouts.',
       'datePublished': '2026-11-29',
       'offers': {
         '@type': 'Offer',
         'price': '0',
         'priceCurrency': 'MWK'
       }
+    },
+    {
+      '@type': 'ItemList',
+      '@id': 'https://peterdamiano.vercel.app/#projects',
+      'name': 'Featured Software & Hardware Projects by Peter Damiano',
+      'itemListElement': [
+        {
+          '@type': 'ListItem',
+          'position': 1,
+          'item': {
+            '@type': 'SoftwareApplication',
+            'name': 'Scrolfed',
+            'url': 'https://scrolfed.petedianotech.workers.dev',
+            'applicationCategory': 'SocialNetworkingApplication',
+            'operatingSystem': 'Web, Android'
+          }
+        },
+        {
+          '@type': 'ListItem',
+          'position': 2,
+          'item': {
+            '@type': 'SoftwareApplication',
+            'name': 'Automatic Flood Alert System',
+            'url': 'https://automatic-flood-alert-app.vercel.app/',
+            'applicationCategory': 'UtilitiesApplication',
+            'operatingSystem': 'Web, Android, Embedded IoT'
+          }
+        },
+        {
+          '@type': 'ListItem',
+          'position': 3,
+          'item': {
+            '@type': 'WebApplication',
+            'name': 'EducateMW',
+            'url': 'https://educatemw.vercel.app',
+            'applicationCategory': 'EducationalApplication'
+          }
+        },
+        {
+          '@type': 'ListItem',
+          'position': 4,
+          'item': {
+            '@type': 'WebApplication',
+            'name': 'AI Tact',
+            'url': 'https://aitact.vercel.app',
+            'applicationCategory': 'BusinessApplication'
+          }
+        },
+        {
+          '@type': 'ListItem',
+          'position': 5,
+          'item': {
+            '@type': 'WebApplication',
+            'name': 'Oto Creator',
+            'url': 'https://otocreater.vercel.app',
+            'applicationCategory': 'BusinessApplication'
+          }
+        },
+        {
+          '@type': 'ListItem',
+          'position': 6,
+          'item': {
+            '@type': 'MobileApplication',
+            'name': 'SoundBox',
+            'url': 'https://github.com/PetedianoTech',
+            'applicationCategory': 'MultimediaApplication',
+            'operatingSystem': 'Android'
+          }
+        }
+      ]
     }
   ]
 };
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} dark scroll-smooth`}>
+    <html lang="en" className={`${bricolage.variable} ${dmSans.variable} ${jetbrainsMono.variable} dark scroll-smooth`}>
       <head>
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Platform Summary" />
         <script
@@ -239,7 +328,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-[#050505] text-white font-sans antialiased selection:bg-blue-500/30" suppressHydrationWarning>
+      <body className="bg-[#090A0C] text-[#F4F4F6] font-sans antialiased selection:bg-[#F2B705]/30 selection:text-white" suppressHydrationWarning>
         {children}
       </body>
     </html>
